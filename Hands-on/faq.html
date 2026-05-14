@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob FAQ - よくある質問</title>
+    <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="https://www.ibm.com/products/bob" target="_blank" rel="noopener noreferrer" class="bob-logo-link" aria-label="IBM Bob製品ページへ">
+                    <img src="bob.svg" alt="Bob Logo" class="bob-logo">
+                </a>
+                <div class="header-text">
+                    <h1 class="header-title">Bob FAQ</h1>
+                    <p class="header-subtitle">よくある質問</p>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="テーマ切り替え">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+            <div class="search-container" role="search">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="質問を検索..."
+                    aria-label="FAQ検索"
+                >
+                <button id="clearSearch" class="clear-button" aria-label="検索をクリア" style="display: none;">×</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ハンバーガーメニューボタン（モバイル用） -->
+    <button id="menuToggle" class="menu-toggle" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- メインコンテナ -->
+    <div class="container">
+        <!-- サイドバー -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="category-nav">
+                <h2 class="sidebar-title">カテゴリ</h2>
+                <ul class="category-list">
+                    <li>
+                        <button class="category-item active" data-category="all">
+                            <span class="category-name">すべて</span>
+                            <span class="category-badge" id="badge-all">17</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-item" data-category="general">
+                            <span class="category-icon">📋</span>
+                            <span class="category-name">一般</span>
+                            <span class="category-badge" id="badge-general">5</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-item" data-category="usage">
+                            <span class="category-icon">💡</span>
+                            <span class="category-name">使用方法</span>
+                            <span class="category-badge" id="badge-usage">8</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-item" data-category="advanced">
+                            <span class="category-icon">🚀</span>
+                            <span class="category-name">高度な機能</span>
+                            <span class="category-badge" id="badge-advanced">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-item" data-category="troubleshooting">
+                            <span class="category-icon">🔧</span>
+                            <span class="category-name">トラブルシューティング</span>
+                            <span class="category-badge" id="badge-troubleshooting">2</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <div id="faqContainer" aria-live="polite"></div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>「<span id="searchTerm"></span>」に該当する質問が見つかりませんでした</p>
+                <p class="no-results-suggestion">別のキーワードで検索してみてください</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <p>&copy; 2026 Bob FAQ. All rights reserved.</p>
+        <p class="footer-update">最終更新日: 2026年5月14日</p>
+    </footer>
+
+    <script src="faq.js"></script>
+</body>
+</html>
